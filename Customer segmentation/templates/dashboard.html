@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SegmentX AI Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+
+    <!-- NAVBAR -->
+
+    <nav class="bg-white border-b border-slate-200 shadow-sm">
+
+        <div class="max-w-7xl mx-auto px-8 py-5 flex justify-between items-center">
+
+            <div>
+
+                <h1 class="text-3xl font-bold text-cyan-600">
+                    SegmentX AI
+                </h1>
+
+                <p class="text-slate-500 text-sm">
+                    Customer Segmentation Intelligence System
+                </p>
+
+            </div>
+
+            <a href="/logout">
+
+                <button
+                    class="bg-slate-900 hover:bg-slate-700
+                    text-white px-5 py-3 rounded-xl transition">
+
+                    Logout
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- MAIN -->
+
+    <div class="max-w-7xl mx-auto px-8 py-10">
+
+        <!-- TOP CARDS -->
+
+        <div class="grid md:grid-cols-4 gap-6 mb-10">
+
+            <div class="bg-white rounded-2xl shadow-md p-6">
+
+                <h2 class="text-slate-500 mb-2">
+                    Customers
+                </h2>
+
+                <p class="text-4xl font-bold text-cyan-600">
+                    {{ total_customers }}
+                </p>
+
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-md p-6">
+
+                <h2 class="text-slate-500 mb-2">
+                    Avg Income
+                </h2>
+
+                <p class="text-4xl font-bold text-green-600">
+                    {{ avg_income }}k
+                </p>
+
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-md p-6">
+
+                <h2 class="text-slate-500 mb-2">
+                    Avg Spending
+                </h2>
+
+                <p class="text-4xl font-bold text-purple-600">
+                    {{ avg_spending }}
+                </p>
+
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-md p-6">
+
+                <h2 class="text-slate-500 mb-2">
+                    Silhouette Score
+                </h2>
+
+                <p class="text-4xl font-bold text-pink-600">
+                    {{ silhouette }}
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- MAIN GRID -->
+
+        <div class="grid lg:grid-cols-2 gap-10 mb-10">
+
+            <!-- FORM -->
+
+            <div class="bg-white rounded-3xl shadow-md p-8">
+
+                <h2 class="text-2xl font-bold mb-8">
+                    Analyze Customer
+                </h2>
+
+                <form method="POST">
+
+                    <div class="mb-6">
+
+                        <label class="block mb-3 font-medium">
+                            Annual Income (k$)
+                        </label>
+
+                        <input
+                            type="number"
+                            name="income"
+
+                            required
+
+                            class="w-full p-4 rounded-xl
+                            border border-slate-300"
+                        >
+
+                    </div>
+
+                    <div class="mb-8">
+
+                        <label class="block mb-3 font-medium">
+                            Spending Score (1-100)
+                        </label>
+
+                        <input
+                            type="number"
+                            name="score"
+
+                            required
+
+                            class="w-full p-4 rounded-xl
+                            border border-slate-300"
+                        >
+
+                    </div>
+
+                    <button
+                        class="w-full bg-cyan-600 hover:bg-cyan-500
+                        text-white font-semibold p-4 rounded-xl">
+
+                        Analyze
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- RESULT -->
+
+            <div class="bg-white rounded-3xl shadow-md p-8">
+
+                <h2 class="text-2xl font-bold mb-8">
+                    Segmentation Result
+                </h2>
+
+                {% if result %}
+
+                    <h1
+                        class="text-4xl font-bold mb-4"
+                        style="color: {{ result.color }}">
+
+                        {{ result.title }}
+
+                    </h1>
+
+                    <p class="text-lg text-slate-600 mb-5">
+
+                        {{ result.description }}
+
+                    </p>
+
+                    <div class="mb-5">
+
+                        <h3 class="font-semibold mb-2">
+                            Customer Level
+                        </h3>
+
+                        <p class="text-cyan-600 text-xl font-bold">
+                            {{ customer_level }}
+                        </p>
+
+                    </div>
+
+                    <div class="mb-5">
+
+                        <h3 class="font-semibold mb-2">
+                            AI Score
+                        </h3>
+
+                        <p class="text-purple-600 text-3xl font-bold">
+                            {{ ai_score }}
+                        </p>
+
+                    </div>
+
+                    <div class="bg-slate-100 rounded-2xl p-5">
+
+                        <h3 class="font-semibold mb-2">
+                            Recommendation
+                        </h3>
+
+                        <p class="text-slate-600">
+                            {{ result.recommendation }}
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <!-- LOWER GRID -->
+
+        <div class="grid lg:grid-cols-2 gap-8">
+
+            <!-- MODEL COMPARISON -->
+
+            <div class="bg-white rounded-3xl shadow-md p-6">
+
+                <h2 class="text-xl font-bold mb-6">
+                    Model Comparison
+                </h2>
+
+                <table class="w-full text-left">
+
+                    <thead class="border-b">
+
+                        <tr>
+
+                            <th class="py-3">
+                                Metric
+                            </th>
+
+                            <th class="py-3">
+                                K-Means
+                            </th>
+
+                            <th class="py-3">
+                                DBSCAN
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr class="border-b">
+
+                            <td class="py-4">
+                                Silhouette Score
+                            </td>
+
+                            <td class="font-bold text-cyan-600">
+                                0.55
+                            </td>
+
+                            <td>
+                                0.48
+                            </td>
+
+                        </tr>
+
+                        <tr class="border-b">
+
+                            <td class="py-4">
+                                Cluster Stability
+                            </td>
+
+                            <td class="font-bold text-cyan-600">
+                                88%
+                            </td>
+
+                            <td>
+                                80%
+                            </td>
+
+                        </tr>
+
+                        <tr class="border-b">
+
+                            <td class="py-4">
+                                Speed
+                            </td>
+
+                            <td>
+                                Fast
+                            </td>
+
+                            <td>
+                                Medium
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td class="py-4">
+                                Final Selection
+                            </td>
+
+                            <td class="font-bold text-cyan-600">
+                                Best Model
+                            </td>
+
+                            <td>
+                                Not Selected
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- SEGMENTS -->
+
+            <div class="bg-white rounded-3xl shadow-md p-6">
+
+                <h2 class="text-xl font-bold mb-6">
+                    Customer Segments
+                </h2>
+
+                <canvas id="segmentChart"></canvas>
+
+            </div>
+
+            <!-- TREND -->
+
+            <div class="bg-white rounded-3xl shadow-md p-6">
+
+                <h2 class="text-xl font-bold mb-6">
+                    Spending Trend
+                </h2>
+
+                <canvas id="trendChart"></canvas>
+
+            </div>
+
+            <!-- PERFORMANCE -->
+
+            <div class="bg-white rounded-3xl shadow-md p-6">
+
+                <h2 class="text-xl font-bold mb-6">
+                    K-Means Metrics
+                </h2>
+
+                <canvas id="performanceChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        Chart.defaults.color = "#334155";
+
+        // SEGMENTS
+
+        new Chart(
+            document.getElementById("segmentChart"),
+            {
+                type:"doughnut",
+
+                data:{
+                    labels:[
+                        "Premium",
+                        "Budget",
+                        "Luxury",
+                        "Careful",
+                        "Regular"
+                    ],
+
+                    datasets:[{
+                        data:[22,28,18,15,17],
+
+                        backgroundColor:[
+                            "#06b6d4",
+                            "#22c55e",
+                            "#a855f7",
+                            "#f97316",
+                            "#ef4444"
+                        ],
+
+                        borderWidth:0
+                    }]
+                }
+            }
+        );
+
+        // TREND
+
+        new Chart(
+            document.getElementById("trendChart"),
+            {
+                type:"line",
+
+                data:{
+                    labels:[
+                        "18-25",
+                        "26-35",
+                        "36-45",
+                        "46-55",
+                        "56+"
+                    ],
+
+                    datasets:[{
+                        label:"Average Spending",
+
+                        data:[
+                            65,
+                            78,
+                            55,
+                            40,
+                            30
+                        ],
+
+                        borderColor:"#06b6d4",
+
+                        tension:0.4
+                    }]
+                }
+            }
+        );
+
+        // PERFORMANCE
+
+        new Chart(
+            document.getElementById("performanceChart"),
+            {
+                type:"radar",
+
+                data:{
+                    labels:[
+                        "Accuracy",
+                        "Speed",
+                        "Stability",
+                        "Scalability",
+                        "Efficiency"
+                    ],
+
+                    datasets:[{
+                        label:"K-Means",
+
+                        data:[
+                            89,
+                            95,
+                            88,
+                            90,
+                            92
+                        ],
+
+                        borderColor:"#06b6d4",
+
+                        backgroundColor:"rgba(6,182,212,0.2)",
+
+                        pointBackgroundColor:"#06b6d4"
+                    }]
+                },
+
+                options:{
+
+                    scales:{
+                        r:{
+
+                            beginAtZero:true,
+
+                            min:0,
+
+                            max:100,
+
+                            ticks:{
+                                stepSize:20
+                            }
+                        }
+                    }
+
+                }
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

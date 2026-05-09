@@ -1,0 +1,59 @@
+body{
+    color: white;
+    box-shadow: none;
+}
+
+.form-control::placeholder{
+    color: #d1d5db;
+}
+
+/* BUTTON */
+
+.btn-custom{
+    background: linear-gradient(45deg,#00c6ff,#0072ff);
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-custom:hover{
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* STATS */
+
+.stat-card{
+    background: rgba(255,255,255,0.07);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.stat-card h3{
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* RESULT */
+
+.result-box{
+    border-left: 6px solid #00c6ff;
+}
+
+.empty-box{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* TEXT */
+
+.demo-text{
+    color: #9ca3af;
+}
